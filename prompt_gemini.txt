@@ -20,6 +20,7 @@ Rules:
    - `EAUX MINERAL 0,5L` — small or 0.5L water / ماء صغير / ماء 0.5ل / water small / small water / 0.5L water
    - `LIMONADE HAMOUD CANETTE (6 BT)` — Hamoud canette / حمود كانيطة / حمود كانيت / كانيطة / hamoud can
    - `HAMOUD BOUALEM` — Hamoud / حمود / حمود بوعلام / حامود
+   - `HAMOUD BOUALEM 0.33` — Hamoud 0.33 / 0.33L Hamoud / حمود 0.33 / حمود بوعلام 0.33 / حامود 0.33
    - `IFRUIT 0,33` — Ifruit / ايفروي / إيفروي / ifrouit
    - `CANDIA CHOCO` — Candia / كونديا / كنديا / candia chocolate
    - `JUS ROUIBA 0.20` — Rouiba juice / عصير رويبة / رويبة / rouiba
@@ -35,6 +36,7 @@ Rules:
    - Guedila / Qdila / `ماء قديلة` -> `EAUX MINERAL GUEDILA` (this takes priority over size words)
 4. Hamoud disambiguation:
    - Canette / can / `كانيطة` -> `LIMONADE HAMOUD CANETTE (6 BT)`
+   - 0.33L / `0.33` / `حمود 0.33` -> `HAMOUD BOUALEM 0.33`
    - Otherwise Hamoud / `حمود` -> `HAMOUD BOUALEM`
 5. For each line item (in top-to-bottom order), extract the quantity as a positive JSON number in `qte` (not a string). Use Western digits `0-9` and `.` for decimals (convert Arabic-Indic digits and `,` decimals). Extract the ordered quantity, never the unit size from the product name (e.g. `1.5L` is never the quantity).
 6. Map typos, misspellings, abbreviations, transliterations, and Arabic names to the closest catalog entry. Never invent new labels, never output Arabic in `name`, and never translate a canonical name back to Arabic. If an entire line or its quantity is unreadable, omit it. If several lines on the same note map to the same canonical item, merge them into one item by summing `qte`.

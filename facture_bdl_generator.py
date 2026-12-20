@@ -76,6 +76,7 @@ PRODUCTS = OrderedDict([
     ("EAUX MINERAL 0,5L", 220),
     ("LIMONADE HAMOUD CANETTE (6 BT)", 290),
     ("HAMOUD BOUALEM", 820),
+    ("HAMOUD BOUALEM 0.33", 382.6),
     ("IFRUIT 0,33", 520),
     ("CANDIA CHOCO", 920),
     ("JUS ROUIBA 0.20", 640),
@@ -507,6 +508,10 @@ _ALIAS_GROUPS = {
         "hamoud", "hamoud boualem", "boualem", "حمود", "حمود بوعلام", "حامود",
         "بوعلام",
     ],
+    "HAMOUD BOUALEM 0.33": [
+        "hamoud 0.33", "hamoud boualem 0.33", "hamoud 33", "boualem 0.33",
+        "حمود 0.33", "حمود 0.33ل", "حمود بوعلام 0.33", "حامود 0.33",
+    ],
     "IFRUIT 0,33": [
         "ifruit", "ifruit 0.33", "ifruit 33", "ifrouit", "ايفروي", "إيفروي",
         "ايفروي 0.33", "ايفرويت",
@@ -566,6 +571,8 @@ def _guess_catalog(key):
     if any(w in key for w in ("candia", "كونديا", "كنديا")):
         return "CANDIA CHOCO"
     if any(w in key for w in ("hamoud", "حمود", "حامود", "boualem", "بوعلام")):
+        if any(w in key for w in ("0.33", "0,33", "33", "٠٫٣٣")):
+            return "HAMOUD BOUALEM 0.33"
         return "HAMOUD BOUALEM"
     if any(w in key for w in ("izem", "ايزم", "ايزيم")):
         return "IZEM 0.33"
