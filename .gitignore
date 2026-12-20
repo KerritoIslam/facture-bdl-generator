@@ -1,0 +1,13 @@
+# Local environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated output
+output/
+templates/
+~$*.xlsx
+
+# Stale distribution snapshots
+files.zip
+files2.zip

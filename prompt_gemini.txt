@@ -1,0 +1,41 @@
+You will receive one or more images of handwritten order/invoice notes. Process each image independently and return ONLY a valid JSON array sorted chronologically by date (ascending), placing any notes with missing, cut-off, or unreadable dates at the end in their original order.
+
+Do not include markdown commentary, explanations, headers, unit/rate notes, line totals, grand totals, or math checks—output only the raw JSON.
+
+Schema:
+[
+  {
+    "date": "DD/MM/YY",
+    "items": [
+      { "name": "<canonical_item_name>", "qte": <number> }
+    ]
+  }
+]
+
+Rules:
+1. Extract the date written on the note in `DD/MM/YY` format. If the date is missing, cut off, or unreadable, use `null`.
+2. Allowed catalog: `name` MUST be EXACTLY one of the Latin strings below (copy it character-for-character), even if the note is written in Arabic, French, English, or a mix:
+   - `EAUX MINERAL GUEDILA` — Guedila / Qdila / guedila water / ماء قديلة / قديلة
+   - `EAUX MINERAL MANBAA 1,5L` — large, big, or 1.5L water / generic water / ماء 1.5ل / ماء كبير / ماء / water 1.5l / water big / water big 1.5l / large water / eau 1.5L / manbaa
+   - `EAUX MINERAL 0,5L` — small or 0.5L water / ماء صغير / ماء 0.5ل / water small / small water / 0.5L water
+   - `LIMONADE HAMOUD CANETTE (6 BT)` — Hamoud canette / حمود كانيطة / حمود كانيت / كانيطة / hamoud can
+   - `HAMOUD BOUALEM` — Hamoud / حمود / حمود بوعلام / حامود
+   - `IFRUIT 0,33` — Ifruit / ايفروي / إيفروي / ifrouit
+   - `CANDIA CHOCO` — Candia / كونديا / كنديا / candia chocolate
+   - `JUS ROUIBA 0.20` — Rouiba juice / عصير رويبة / رويبة / rouiba
+   - `JUS DAILY 0.20` — Daily juice / عصير دايلي / دايلي / daily
+   - `JUS (24 BT)` — generic juice / عصير / jus / juice / pack of 24
+   - `STAR ENERGIE` — Star energy / ستار / ستار انرجي / ستار انيرجي / energy drink
+   - `V. NATURE` — Vichy Nature / فيشي / فيشي ناتور / Vichy
+   - `IZEM 0.33` — Izem / ايزم / إيزم / ايزيم
+   - `BITTER` — Bitter / بيتر / بيترة
+3. Water disambiguation (apply before generic fuzzy matching):
+   - 1.5L / large / big / generic `ماء` / `water` / `eau` -> `EAUX MINERAL MANBAA 1,5L`
+   - small / 0.5L / `ماء صغير` -> `EAUX MINERAL 0,5L`
+   - Guedila / Qdila / `ماء قديلة` -> `EAUX MINERAL GUEDILA` (this takes priority over size words)
+4. Hamoud disambiguation:
+   - Canette / can / `كانيطة` -> `LIMONADE HAMOUD CANETTE (6 BT)`
+   - Otherwise Hamoud / `حمود` -> `HAMOUD BOUALEM`
+5. For each line item (in top-to-bottom order), extract the quantity as a positive JSON number in `qte` (not a string). Use Western digits `0-9` and `.` for decimals (convert Arabic-Indic digits and `,` decimals). Extract the ordered quantity, never the unit size from the product name (e.g. `1.5L` is never the quantity).
+6. Map typos, misspellings, abbreviations, transliterations, and Arabic names to the closest catalog entry. Never invent new labels, never output Arabic in `name`, and never translate a canonical name back to Arabic. If an entire line or its quantity is unreadable, omit it. If several lines on the same note map to the same canonical item, merge them into one item by summing `qte`.
+7. Return only the raw JSON array: no markdown fences, no commentary, no extra keys.
